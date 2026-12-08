@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para ti, amorcito</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: "White Note";
+      src: url("fonts/white-note/White Note.otf") format("opentype");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Alluring Delight";
+      src: url("fonts/alluring-delight/Alluring Delight - Demo - Personal Use Only.ttf") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --celeste-pastel: #bfe6f7;
+      --verde-pastel: #c3efd7;
+      --celeste-pastel-oscuro: #5c8fa8;
+      --celeste-pastel-profundo: #315a6e;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Quicksand", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 18% 22%, var(--verde-pastel) 0%, transparent 48%),
+        radial-gradient(circle at 82% 78%, rgba(92, 143, 168, 0.35) 0%, transparent 52%),
+        linear-gradient(135deg, var(--celeste-pastel) 0%, var(--verde-pastel) 55%, #a8d4e8 100%);
+      background-size: 130% 130%;
+      animation: ambientSky 16s ease-in-out infinite;
+      color: var(--celeste-pastel-profundo);
+      text-align: center;
+      padding: 2rem;
+    }
+
+    @keyframes ambientSky {
+      0%, 100% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    /* Punto 4: Halos pastel, halo solar y constelación */
+    #sky-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .aura-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.45;
+      animation: driftOrb var(--orb-duration, 18s) ease-in-out infinite alternate;
+    }
+
+    .aura-orb.orb-1 {
+      width: 42vmax;
+      height: 42vmax;
+      top: -12vmax;
+      left: -10vmax;
+      background: radial-gradient(circle, var(--celeste-pastel) 0%, transparent 72%);
+      --orb-duration: 20s;
+    }
+
+    .aura-orb.orb-2 {
+      width: 46vmax;
+      height: 46vmax;
+      bottom: -14vmax;
+      right: -12vmax;
+      background: radial-gradient(circle, var(--verde-pastel) 0%, transparent 72%);
+      --orb-duration: 24s;
+    }
+
+    .aura-orb.orb-3 {
+      width: 34vmax;
+      height: 34vmax;
+      top: 12%;
+      right: 8%;
+      background: radial-gradient(circle, rgba(92, 143, 168, 0.35) 0%, transparent 72%);
+      --orb-duration: 17s;
+    }
+
+    @keyframes driftOrb {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+      100% {
+        transform: translate(4vw, 3vh) scale(1.1);
+      }
+    }
+
+    #sun-halo {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: min(76vmin, 560px);
+      height: min(76vmin, 560px);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(255, 245, 214, 0.42) 32%,
+        rgba(191, 230, 247, 0.22) 58%,
+        transparent 75%
+      );
+      opacity: 0.65;
+      animation: sunBreathe 7s ease-in-out infinite;
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    body.is-started #sun-halo {
+      opacity: 0.92;
+    }
+
+    @keyframes sunBreathe {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(0.96);
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.06);
+      }
+    }
+
+    #constellation-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      transition: opacity 1s ease;
+    }
+
+    body.is-started #constellation-layer {
+      opacity: 0.72;
+    }
+
+    .constellation-line {
+      stroke: rgba(92, 143, 168, 0.32);
+      stroke-width: 1.1;
+      stroke-dasharray: 4 5;
+    }
+
+    .constellation-star {
+      fill: #ffffff;
+      transform-box: fill-box;
+      transform-origin: center;
+      filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.9));
+      animation: starTwinkle var(--twinkle-dur, 4s) ease-in-out infinite;
+      animation-delay: var(--twinkle-delay, 0s);
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.85);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.25);
+      }
+    }
+
+    /* Punto 5: Estela mágica al mover el cursor o tocar */
+    #cursor-trail-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 15;
+    }
+
+    .cursor-sparkle {
+      position: fixed;
+      pointer-events: none;
+      user-select: none;
+      transform: translate(-50%, -50%);
+      animation: sparkleFade 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85));
+    }
+
+    @keyframes sparkleFade {
+      0% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(0.75) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--sx, 0px)), calc(-50% + var(--sy, -26px))) scale(1.2) rotate(25deg);
+      }
+    }
+
+    /* Capa ambiental de partículas suaves */
+    #ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-particle {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      user-select: none;
+      animation: floatUp var(--duration, 10s) ease-in infinite;
+      animation-delay: var(--delay, 0s);
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.75));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.75) rotate(-8deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: var(--max-opacity, 0.55);
+      }
+      80% {
+        opacity: var(--max-opacity, 0.45);
+      }
+      100% {
+        transform: translateY(-108vh) translateX(var(--drift, 24px)) scale(1.15) rotate(12deg);
+        opacity: 0;
+      }
+    }
+
+    /* Onda luminosa al hacer clic */
+    .bloom-ripple {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.5);
+      background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.75) 0%,
+        rgba(191, 230, 247, 0.45) 45%,
+        rgba(195, 239, 215, 0.25) 70%,
+        transparent 100%
+      );
+      opacity: 0;
+      z-index: 0;
+    }
+
+    .bloom-ripple.active {
+      animation: expandBloom 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes expandBloom {
+      0% {
+        opacity: 0.9;
+        transform: translate(-50%, -50%) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(65);
+      }
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+    }
+
+    @keyframes gentlePulseGlow {
+      0%, 100% {
+        transform: scale(1);
+        text-shadow:
+          0 0 10px rgba(255, 255, 255, 0.75),
+          0 0 22px rgba(191, 230, 247, 0.8),
+          0 2px 12px rgba(92, 143, 168, 0.25);
+      }
+      50% {
+        transform: scale(1.03);
+        text-shadow:
+          0 0 18px rgba(255, 255, 255, 0.95),
+          0 0 36px rgba(195, 239, 215, 0.95),
+          0 0 54px rgba(92, 143, 168, 0.45);
+      }
+    }
+
+    @keyframes revealLove {
+      0% {
+        opacity: 0;
+        filter: blur(8px);
+        transform: translateY(14px) scale(0.93);
+      }
+      65% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(-2px) scale(1.02);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes breatheGlow {
+      0%, 100% {
+        text-shadow:
+          0 0 14px rgba(255, 255, 255, 0.82),
+          0 0 28px rgba(191, 230, 247, 0.72),
+          0 2px 10px rgba(92, 143, 168, 0.22);
+      }
+      50% {
+        text-shadow:
+          0 0 20px rgba(255, 255, 255, 0.95),
+          0 0 38px rgba(195, 239, 215, 0.85),
+          0 2px 16px rgba(92, 143, 168, 0.35);
+      }
+    }
+
+    @keyframes softRiseIn {
+      0% {
+        opacity: 0;
+        filter: blur(5px);
+        transform: translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes softDropIn {
+      0% {
+        opacity: 0;
+        filter: blur(5px);
+        transform: translateY(-12px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes heartBeatSoft {
+      0%, 100% {
+        transform: scale(1);
+      }
+      25% {
+        transform: scale(1.16);
+      }
+      45% {
+        transform: scale(1);
+      }
+      65% {
+        transform: scale(1.1);
+      }
+    }
+
+    #song-quote {
+      margin: 0;
+      min-height: 2.2em;
+      max-width: min(92vw, 760px);
+      font-family: "Quicksand", sans-serif;
+      font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--celeste-pastel-oscuro);
+      opacity: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      text-shadow: 0 0 14px rgba(255, 255, 255, 0.85);
+    }
+
+    #song-quote.reserved {
+      display: inline-flex;
+      opacity: 0;
+    }
+
+    #song-quote.visible {
+      display: inline-flex;
+      animation: softDropIn 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    #lyric-text {
+      display: inline-block;
+      transition: opacity 0.16s ease, transform 0.16s ease, filter 0.16s ease;
+    }
+
+    #lyric-text.switching {
+      opacity: 0;
+      transform: translateY(-6px);
+      filter: blur(4px);
+    }
+
+    #sync-panel {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      width: min(92vw, 640px);
+      padding: 0.85rem 1.1rem;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(92, 143, 168, 0.4);
+      box-shadow: 0 10px 28px rgba(49, 90, 110, 0.18);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.88rem;
+      color: var(--celeste-pastel-profundo);
+    }
+
+    #sync-panel .sync-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    #sync-panel button {
+      border: none;
+      border-radius: 999px;
+      padding: 0.42rem 0.9rem;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      background: var(--celeste-pastel-oscuro);
+      color: #ffffff;
+    }
+
+    #sync-panel button.secondary {
+      background: var(--verde-pastel);
+      color: var(--celeste-pastel-profundo);
+    }
+
+    #sync-panel audio {
+      width: 100%;
+      height: 34px;
+    }
+
+    .quote-ornament {
+      display: inline-block;
+      color: var(--celeste-pastel-oscuro);
+      animation: gentleFloatNote 2.8s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloatNote {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-3px);
+      }
+    }
+
+    #main-title {
+      margin: 0;
+      padding: 0.2em 0.4em;
+      font-family: "White Note", "Quicksand", cursive, sans-serif;
+      font-style: normal;
+      font-size: clamp(2.6rem, 6.5vw, 5rem);
+      font-weight: normal;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+      color: var(--celeste-pastel-profundo);
+      cursor: pointer;
+      user-select: none;
+      animation: gentlePulseGlow 3s ease-in-out infinite;
+      transition: opacity 0.38s ease, transform 0.38s ease, filter 0.38s ease, color 0.35s ease;
+    }
+
+    #main-title:not(.started):hover {
+      color: var(--celeste-pastel-oscuro);
+      filter: brightness(1.05);
+    }
+
+    #main-title.fading-out {
+      animation: none;
+      opacity: 0;
+      filter: blur(7px);
+      transform: translateY(-12px) scale(0.96);
+    }
+
+    #main-title.started {
+      font-family: "Alluring Delight", "Quicksand", cursive, sans-serif;
+      font-size: clamp(3rem, 7.5vw, 5.8rem);
+      font-weight: normal;
+      font-style: normal;
+      cursor: default;
+      color: var(--celeste-pastel-profundo);
+      animation:
+        revealLove 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+        breatheGlow 4.5s ease-in-out 1s infinite;
+    }
+
+    #love-subtitle {
+      margin: 0;
+      font-family: "Quicksand", sans-serif;
+      font-size: clamp(1.05rem, 2.5vw, 1.45rem);
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--celeste-pastel-profundo);
+      opacity: 0;
+      display: none;
+      text-shadow:
+        0 0 12px rgba(255, 255, 255, 0.85),
+        0 1px 8px rgba(92, 143, 168, 0.22);
+    }
+
+    #love-subtitle.visible {
+      display: block;
+      animation: softRiseIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+    }
+
+    .heart-beat {
+      display: inline-block;
+      animation: heartBeatSoft 2.2s ease-in-out 1.6s infinite;
+    }
+
+    #meeting-countdown {
+      margin: 0.45rem 0 0;
+      padding: 0.5rem 1.2rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.38);
+      border: 1px solid rgba(92, 143, 168, 0.28);
+      box-shadow: 0 6px 20px rgba(49, 90, 110, 0.08);
+      backdrop-filter: blur(6px);
+      font-family: "Quicksand", sans-serif;
+      font-size: clamp(0.92rem, 2.1vw, 1.12rem);
+      font-weight: 600;
+      color: var(--celeste-pastel-profundo);
+      opacity: 0;
+      display: none;
+    }
+
+    #meeting-countdown.visible {
+      display: inline-block;
+      animation: softRiseIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
+    }
+
+    #meeting-countdown .countdown-days {
+      font-weight: 700;
+      color: var(--celeste-pastel-oscuro);
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+    }
+
+    /* Punto 2: Onda musical suave flotante */
+    #wave-bars {
+      margin-top: 0.4rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 26px;
+      opacity: 0;
+    }
+
+    #wave-bars.visible {
+      display: flex;
+      animation: softRiseIn 1s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
+    }
+
+    .wave-bar {
+      width: 3.5px;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(to top, var(--celeste-pastel-oscuro), #7ec9a6);
+      transform-origin: center;
+      transform: scaleY(0.28);
+      animation: waveBounce var(--w-dur, 1.1s) ease-in-out infinite;
+      animation-delay: var(--w-delay, 0s);
+    }
+
+    #wave-bars.paused .wave-bar {
+      animation-play-state: paused;
+      transform: scaleY(0.28);
+      transition: transform 0.25s ease;
+    }
+
+    @keyframes waveBounce {
+      0%, 100% {
+        transform: scaleY(0.28);
+      }
+      50% {
+        transform: scaleY(0.95);
+      }
+    }
+
+    /* Punto 6: Cierre especial al terminar la canción */
+    #ending-card {
+      margin-top: 0.35rem;
+      padding: 0.8rem 1.35rem;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(92, 143, 168, 0.32);
+      box-shadow: 0 10px 26px rgba(49, 90, 110, 0.12);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+      opacity: 0;
+      max-width: min(90vw, 520px);
+    }
+
+    #ending-card.visible {
+      display: flex;
+      animation: softRiseIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    #ending-text {
+      margin: 0;
+      font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+      font-weight: 600;
+      color: var(--celeste-pastel-profundo);
+    }
+
+    #replay-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 0.45rem 1.15rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--celeste-pastel-oscuro), #6ea89c);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(49, 90, 110, 0.18);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    #replay-btn:hover {
+      transform: scale(1.04);
+      filter: brightness(1.06);
+    }
+
+    #dedication-area {
+      display: none;
+    }
+
+    #dedication-area.visible {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div id="sky-decor" aria-hidden="true">
+    <div class="aura-orb orb-1"></div>
+    <div class="aura-orb orb-2"></div>
+    <div class="aura-orb orb-3"></div>
+    <div id="sun-halo"></div>
+    <svg id="constellation-layer" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">
+      <!-- Constelación izquierda -->
+      <line class="constellation-line" x1="85" y1="95" x2="150" y2="145" />
+      <line class="constellation-line" x1="150" y1="145" x2="210" y2="105" />
+      <line class="constellation-line" x1="150" y1="145" x2="130" y2="215" />
+      <circle class="constellation-star" cx="85" cy="95" r="2.2" style="--twinkle-dur: 3.6s; --twinkle-delay: 0.2s;" />
+      <circle class="constellation-star" cx="150" cy="145" r="2.8" style="--twinkle-dur: 4.2s; --twinkle-delay: 1s;" />
+      <circle class="constellation-star" cx="210" cy="105" r="2" style="--twinkle-dur: 3.8s; --twinkle-delay: 0.6s;" />
+      <circle class="constellation-star" cx="130" cy="215" r="2.1" style="--twinkle-dur: 4.6s; --twinkle-delay: 1.5s;" />
+
+      <!-- Constelación derecha arriba -->
+      <line class="constellation-line" x1="785" y1="88" x2="845" y2="132" />
+      <line class="constellation-line" x1="845" y1="132" x2="915" y2="92" />
+      <line class="constellation-line" x1="845" y1="132" x2="880" y2="195" />
+      <circle class="constellation-star" cx="785" cy="88" r="2" style="--twinkle-dur: 4.1s; --twinkle-delay: 0.4s;" />
+      <circle class="constellation-star" cx="845" cy="132" r="2.7" style="--twinkle-dur: 3.5s; --twinkle-delay: 1.3s;" />
+      <circle class="constellation-star" cx="915" cy="92" r="2.3" style="--twinkle-dur: 4.5s; --twinkle-delay: 0.8s;" />
+      <circle class="constellation-star" cx="880" cy="195" r="1.9" style="--twinkle-dur: 3.9s; --twinkle-delay: 1.8s;" />
+
+      <!-- Constelación inferior derecha -->
+      <line class="constellation-line" x1="770" y1="485" x2="840" y2="450" />
+      <line class="constellation-line" x1="840" y1="450" x2="905" y2="500" />
+      <circle class="constellation-star" cx="770" cy="485" r="2.2" style="--twinkle-dur: 4.3s; --twinkle-delay: 0.5s;" />
+      <circle class="constellation-star" cx="840" cy="450" r="2.6" style="--twinkle-dur: 3.7s; --twinkle-delay: 1.1s;" />
+      <circle class="constellation-star" cx="905" cy="500" r="2.1" style="--twinkle-dur: 4.4s; --twinkle-delay: 1.7s;" />
+
+      <!-- Constelación inferior izquierda -->
+      <line class="constellation-line" x1="95" y1="470" x2="165" y2="510" />
+      <line class="constellation-line" x1="165" y1="510" x2="225" y2="475" />
+      <circle class="constellation-star" cx="95" cy="470" r="2.3" style="--twinkle-dur: 3.9s; --twinkle-delay: 0.9s;" />
+      <circle class="constellation-star" cx="165" cy="510" r="2.6" style="--twinkle-dur: 4.5s; --twinkle-delay: 0.3s;" />
+      <circle class="constellation-star" cx="225" cy="475" r="1.9" style="--twinkle-dur: 3.6s; --twinkle-delay: 1.4s;" />
+    </svg>
+  </div>
+
+  <div id="ambient-layer" aria-hidden="true"></div>
+  <div id="cursor-trail-layer" aria-hidden="true"></div>
+  <div id="bloom-ripple" class="bloom-ripple" aria-hidden="true"></div>
+
+  <main>
+    <p id="song-quote">
+      <span class="quote-ornament" aria-hidden="true">✦</span>
+      <span id="lyric-text"></span>
+      <span class="quote-ornament" aria-hidden="true">✦</span>
+    </p>
+
+    <h1 id="main-title" role="button" tabindex="0">Esta canción es para ti amorcito</h1>
+
+    <p id="love-subtitle">Estoy tan feliz de estar enamorado de ti <span class="heart-beat">❤️</span></p>
+
+    <p id="meeting-countdown"></p>
+
+    <div id="wave-bars" aria-hidden="true">
+      <span class="wave-bar" style="--w-dur: 0.95s; --w-delay: 0s;"></span>
+      <span class="wave-bar" style="--w-dur: 1.15s; --w-delay: 0.15s;"></span>
+      <span class="wave-bar" style="--w-dur: 0.85s; --w-delay: 0.3s;"></span>
+      <span class="wave-bar" style="--w-dur: 1.25s; --w-delay: 0.1s;"></span>
+      <span class="wave-bar" style="--w-dur: 1.05s; --w-delay: 0.25s;"></span>
+      <span class="wave-bar" style="--w-dur: 0.9s; --w-delay: 0.4s;"></span>
+      <span class="wave-bar" style="--w-dur: 1.2s; --w-delay: 0.2s;"></span>
+    </div>
+
+    <div id="ending-card" aria-live="polite">
+      <p id="ending-text">Y aunque termine la canción, siempre te seguiré hacia el sol ❤️</p>
+      <button type="button" id="replay-btn">Volver a escuchar ↻</button>
+    </div>
+
+    <!-- Espacio listo para agregar más detalles si lo deseas -->
+    <section id="dedication-area" aria-live="polite"></section>
+  </main>
+
+  <audio id="dedication-song" preload="auto">
+    <source src="https://r2.fivemanage.com/m10wOfsBbd2jLEbtALCU6/IntotheSun.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    const mainTitle = document.getElementById("main-title");
+    const songQuote = document.getElementById("song-quote");
+    const lyricText = document.getElementById("lyric-text");
+    const loveSubtitle = document.getElementById("love-subtitle");
+    const meetingCountdown = document.getElementById("meeting-countdown");
+    const waveBars = document.getElementById("wave-bars");
+    const endingCard = document.getElementById("ending-card");
+    const replayBtn = document.getElementById("replay-btn");
+    const song = document.getElementById("dedication-song");
+    const dedicationArea = document.getElementById("dedication-area");
+    const ambientLayer = document.getElementById("ambient-layer");
+    const cursorTrailLayer = document.getElementById("cursor-trail-layer");
+    const bloomRipple = document.getElementById("bloom-ripple");
+
+    // En HTML5 el volumen es lineal: 0.1 suena como ~50% percibido en pistas masterizadas fuertes.
+    // 0.025 (curva perceptiva) equivale a un ~10% real de volumen suave de fondo.
+    const TARGET_VOLUME = 0.025;
+    // Ajuste global en segundos por si quieres adelantar (-) o atrasar (+) toda la letra
+    const LYRIC_OFFSET = 0;
+
+    // BTS - Into the Sun (Español) en una sola línea sincronizada (duración 03:47)
+    const LYRICS = [
+      { time: 10.81, text: "Cariño, me recuerdas" },
+      { time: 15.61, text: "que quiero a alguien como tú" },
+      { time: 20.48, text: "Las llamas nunca se apagan" },
+      { time: 25.24, text: "quiero a alguien como tú" },
+      { time: 29.62, text: "Nadie me conoce, mi amor" },
+      { time: 34.36, text: "no hay nadie como tú" },
+      { time: 39.89, text: "Si quieres ir hacia allá" },
+      { time: 44.48, text: "estoy listo para estar contigo" },
+      { time: 49.53, text: "Tú llamas" },
+      { time: 52.00, text: "yo corro" },
+      { time: 54.42, text: "Días oscuros" },
+      { time: 56.55, text: "y encuentro el sol" },
+      { time: 58.96, text: "No me importa" },
+      { time: 61.60, text: "qué tan lejos" },
+      { time: 64.12, text: "Solo espera..." },
+      { time: 67.79, text: "¡al amanecer!" },
+      { time: 69.00, text: "Cariño, ¿qué quieres? ¿Qué necesitas?" },
+      { time: 70.94, text: "Dime cómo te sientes, cada noche pienso en ti" },
+      { time: 73.89, text: "El viento cuando cae el sol" },
+      { time: 74.86, text: "el calor al amanecer" },
+      { time: 75.76, text: "Lo que tienes que sentir" },
+      { time: 76.69, text: "La luz del sol desde la tarde hasta la mañana" },
+      { time: 78.20, text: "Lo que perdiste" },
+      { time: 79.80, text: "en el umbral de una oscuridad temprana" },
+      { time: 82.32, text: "Hasta que rompa el alba, yo" },
+      { time: 84.73, text: "Te cuidaré mientras voy hacia el sol" },
+      { time: 87.81, text: "24/7 se siente como veinticuatro" },
+      { time: 92.54, text: "Aunque corra hacia el sol" },
+      { time: 94.97, text: "Aunque no esté más cerca" },
+      { time: 97.56, text: "No tengas miedo, recuerda" },
+      { time: 99.09, text: "Que es solo por un momento" },
+      { time: 100.87, text: "Cruzando la noche oscura" },
+      { time: 102.08, text: "Recibe la mañana que llega" },
+      { time: 103.61, text: "Abre los ojos hacia el sol" },
+      { time: 107.74, text: "Tú llamas" },
+      { time: 110.15, text: "yo corro" },
+      { time: 112.58, text: "Días oscuros" },
+      { time: 114.74, text: "y encuentro el sol" },
+      { time: 117.12, text: "No me importa" },
+      { time: 119.83, text: "qué tan lejos" },
+      { time: 122.34, text: "Solo espera..." },
+      { time: 126.02, text: "¡al amanecer!" },
+      { time: 128.68, text: "La hora entre el perro y el lobo" },
+      { time: 130.23, text: "La brújula de las bestias heridas" },
+      { time: 132.40, text: "Nuestro refugio" },
+      { time: 133.80, text: "Frente a todo este alboroto y arrepentimiento" },
+      { time: 135.08, text: "Los humanos resisten con cada aliento" },
+      { time: 137.21, text: "Quiero volver a casa" },
+      { time: 139.07, text: "A donde tú estás" },
+      { time: 140.21, text: "Donde crece la hierba" },
+      { time: 141.51, text: "y caen las estrellas" },
+      { time: 142.65, text: "Dame la luz" },
+      { time: 144.11, text: "en este camino" },
+      { time: 145.14, text: "Tú eres increíble" },
+      { time: 146.61, text: "Hoy probablemente la luna no saldrá" },
+      { time: 149.31, text: "Y si se nos acaba el tiempo" },
+      { time: 152.94, text: "Seguiré persiguiendo este sentimiento" },
+      { time: 155.33, text: "Nunca estará demasiado lejos" },
+      { time: 158.63, text: "Tú llamas" },
+      { time: 161.06, text: "yo corro" },
+      { time: 163.45, text: "Días oscuros" },
+      { time: 165.65, text: "y encuentro el sol" },
+      { time: 168.09, text: "No me importa" },
+      { time: 170.75, text: "qué tan lejos" },
+      { time: 173.17, text: "Solo espera..." },
+      { time: 176.86, text: "¡al amanecer!" },
+      { time: 179.83, text: "Te seguiré hacia el sol" },
+      { time: 195.00, text: "Te seguiré hacia el sol..." },
+      { time: 210.00, text: "Te seguiré hacia el sol ❤️" }
+    ];
+
+    const isSyncMode = new URLSearchParams(window.location.search).get("sync") === "1";
+    let hasStarted = false;
+    let currentLyricIndex = -1;
+    let lyricSwitchTimeout = null;
+
+    function applySoftVolume() {
+      song.volume = TARGET_VOLUME;
+    }
+
+    applySoftVolume();
+    song.addEventListener("loadedmetadata", applySoftVolume);
+    song.addEventListener("canplay", applySoftVolume);
+    song.addEventListener("play", applySoftVolume);
+
+    function setLyricLine(text) {
+      if (!lyricText || lyricText.textContent === text) return;
+      clearTimeout(lyricSwitchTimeout);
+      lyricText.classList.add("switching");
+      lyricSwitchTimeout = setTimeout(() => {
+        lyricText.textContent = text;
+        lyricText.classList.remove("switching");
+      }, 140);
+    }
+
+    function updateSyncedLyrics() {
+      if (!hasStarted || song.paused || isSyncMode) return;
+      const now = song.currentTime + LYRIC_OFFSET;
+
+      let nextIndex = -1;
+      for (let i = LYRICS.length - 1; i >= 0; i--) {
+        if (now >= LYRICS[i].time) {
+          nextIndex = i;
+          break;
+        }
+      }
+
+      if (nextIndex !== currentLyricIndex) {
+        const wasHidden = currentLyricIndex === -1;
+        currentLyricIndex = nextIndex;
+        if (nextIndex === -1) {
+          if (songQuote) songQuote.classList.remove("visible");
+          if (lyricText) lyricText.textContent = "";
+        } else if (wasHidden) {
+          if (lyricText) lyricText.textContent = LYRICS[nextIndex].text;
+          if (songQuote) songQuote.classList.add("visible");
+        } else {
+          setLyricLine(LYRICS[nextIndex].text);
+        }
+      }
+    }
+
+    function lyricSyncLoop() {
+      updateSyncedLyrics();
+      if (!song.paused && !song.ended) {
+        requestAnimationFrame(lyricSyncLoop);
+      }
+    }
+
+    song.addEventListener("play", () => {
+      requestAnimationFrame(lyricSyncLoop);
+    });
+    song.addEventListener("timeupdate", updateSyncedLyrics);
+    song.addEventListener("seeked", () => {
+      if (isSyncMode) return;
+      const now = song.currentTime + LYRIC_OFFSET;
+      let nextIndex = -1;
+      for (let i = LYRICS.length - 1; i >= 0; i--) {
+        if (now >= LYRICS[i].time) {
+          nextIndex = i;
+          break;
+        }
+      }
+      currentLyricIndex = nextIndex;
+      if (nextIndex === -1) {
+        if (songQuote) songQuote.classList.remove("visible");
+        if (lyricText) lyricText.textContent = "";
+      } else {
+        if (lyricText) lyricText.textContent = LYRICS[nextIndex].text;
+        if (songQuote) songQuote.classList.add("visible");
+      }
+    });
+
+    function spawnAmbientParticles(count, symbols) {
+      if (!ambientLayer) return;
+      const palette = ["#ffffff", "#e2f5fd", "#d8f7e6", "#5c8fa8"];
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "floating-particle";
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = `${5 + Math.random() * 90}%`;
+        el.style.fontSize = `${11 + Math.random() * 14}px`;
+        el.style.color = palette[i % palette.length];
+        el.style.setProperty("--duration", `${8 + Math.random() * 8}s`);
+        el.style.setProperty("--delay", `${Math.random() * 6}s`);
+        el.style.setProperty("--drift", `${(Math.random() - 0.5) * 70}px`);
+        el.style.setProperty("--max-opacity", `${0.3 + Math.random() * 0.35}`);
+        ambientLayer.appendChild(el);
+      }
+    }
+
+    function updateMeetingCountdown() {
+      if (!meetingCountdown) return;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const target = new Date(2027, 0, 15); // 15 de enero de 2027
+      const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
+
+      if (diffDays > 1) {
+        meetingCountdown.innerHTML = `Faltan <span class="countdown-days">${diffDays}</span> días para conocer al amor de mi vida`;
+      } else if (diffDays === 1) {
+        meetingCountdown.innerHTML = `Falta <span class="countdown-days">1</span> día para conocer al amor de mi vida`;
+      } else if (diffDays === 0) {
+        meetingCountdown.textContent = "¡Hoy es el día para conocer al amor de mi vida! ❤️";
+      } else {
+        meetingCountdown.textContent = "¡Por fin nos conocimos, amor de mi vida! ❤️";
+      }
+    }
+
+    updateMeetingCountdown();
+    setInterval(updateMeetingCountdown, 60000);
+    document.addEventListener("visibilitychange", updateMeetingCountdown);
+
+    // Destellos suaves desde el inicio
+    spawnAmbientParticles(10, ["✦", "·", "✧"]);
+
+    // Punto 2: Estado de las barritas animadas de la música
+    function updateWaveState() {
+      if (!waveBars) return;
+      waveBars.classList.toggle("paused", song.paused || song.ended);
+    }
+
+    song.addEventListener("play", updateWaveState);
+    song.addEventListener("pause", updateWaveState);
+
+    // Punto 6: Cierre especial al terminar la canción
+    song.addEventListener("ended", () => {
+      updateWaveState();
+      if (endingCard && !isSyncMode) {
+        endingCard.classList.add("visible");
+      }
+    });
+
+    if (replayBtn) {
+      replayBtn.addEventListener("click", () => {
+        if (endingCard) endingCard.classList.remove("visible");
+        currentLyricIndex = -1;
+        if (songQuote) songQuote.classList.remove("visible");
+        if (lyricText) lyricText.textContent = "";
+        song.currentTime = 0;
+        applySoftVolume();
+        song.play().catch((err) => console.error("No se pudo reproducir:", err));
+      });
+    }
+
+    // Punto 5: Estela mágica al mover el cursor o tocar la pantalla
+    let lastTrailTime = 0;
+    function spawnCursorSparkle(x, y, symbols, speedScale = 1) {
+      if (!cursorTrailLayer) return;
+      const palette = ["#ffffff", "#5c8fa8", "#bfe6f7", "#9edec0"];
+      const el = document.createElement("span");
+      el.className = "cursor-sparkle";
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      el.style.fontSize = `${10 + Math.random() * 9}px`;
+      el.style.color = palette[Math.floor(Math.random() * palette.length)];
+      el.style.setProperty("--sx", `${(Math.random() - 0.5) * 34 * speedScale}px`);
+      el.style.setProperty("--sy", `${(-16 - Math.random() * 24) * speedScale}px`);
+      el.addEventListener("animationend", () => el.remove());
+      cursorTrailLayer.appendChild(el);
+    }
+
+    window.addEventListener("pointermove", (e) => {
+      const now = performance.now();
+      if (now - lastTrailTime < 65) return;
+      lastTrailTime = now;
+      const pool = hasStarted ? ["♡", "✦", "✧", "·"] : ["✦", "✧", "·"];
+      spawnCursorSparkle(e.clientX, e.clientY, pool, 1);
+    });
+
+    window.addEventListener("pointerdown", (e) => {
+      const pool = hasStarted ? ["♡", "✦", "✧"] : ["✦", "✧"];
+      for (let i = 0; i < 5; i++) {
+        spawnCursorSparkle(
+          e.clientX + (Math.random() - 0.5) * 16,
+          e.clientY + (Math.random() - 0.5) * 16,
+          pool,
+          1.45
+        );
+      }
+    });
+
+    function startDedication() {
+      if (hasStarted) return;
+      hasStarted = true;
+      document.body.classList.add("is-started");
+
+      applySoftVolume();
+      song.play().catch((err) => {
+        console.error("No se pudo reproducir el audio:", err);
+      });
+
+      if (bloomRipple) {
+        bloomRipple.classList.add("active");
+      }
+
+      // Corazoncitos y destellos suaves al empezar la canción
+      spawnAmbientParticles(16, ["♡", "✦", "✧", "·"]);
+
+      // Desvanecer suavemente el primer título antes de revelar los mensajes
+      mainTitle.classList.add("fading-out");
+      mainTitle.removeAttribute("role");
+      mainTitle.removeAttribute("tabindex");
+
+      setTimeout(() => {
+        if (songQuote) {
+          songQuote.classList.add("reserved");
+        }
+
+        mainTitle.textContent = "Te amo mi vida <3";
+        mainTitle.classList.remove("fading-out");
+        mainTitle.classList.add("started");
+
+        if (loveSubtitle) {
+          loveSubtitle.classList.add("visible");
+        }
+
+        if (meetingCountdown) {
+          updateMeetingCountdown();
+          meetingCountdown.classList.add("visible");
+        }
+
+        if (waveBars && !isSyncMode) {
+          updateWaveState();
+          waveBars.classList.add("visible");
+        }
+
+        if (dedicationArea) {
+          dedicationArea.classList.add("visible");
+        }
+      }, 380);
+    }
+
+    mainTitle.addEventListener("click", startDedication);
+    mainTitle.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        startDedication();
+      }
+    });
+
+    // Modo oculto de calibración (?sync=1): permite ajustar tiempos exactos escuchando el MP3
+    if (isSyncMode) {
+      const panel = document.createElement("aside");
+      panel.id = "sync-panel";
+      panel.innerHTML = `
+        <div class="sync-row">
+          <strong>Modo calibración de letra</strong>
+          <span id="sync-status">Línea 0 / ${LYRICS.length}</span>
+        </div>
+        <div id="sync-next">Siguiente: "${LYRICS[0].text}"</div>
+        <div class="sync-row">
+          <button type="button" id="sync-mark-btn">Marcar ahora (Tecla Espacio)</button>
+          <button type="button" id="sync-copy-btn" class="secondary">Copiar tiempos</button>
+          <button type="button" id="sync-reset-btn" class="secondary">Reiniciar</button>
+        </div>
+      `;
+      song.controls = true;
+      panel.appendChild(song);
+      document.body.appendChild(panel);
+
+      let syncCursor = 0;
+      const recorded = LYRICS.map((item) => ({ ...item }));
+      const syncStatus = document.getElementById("sync-status");
+      const syncNext = document.getElementById("sync-next");
+      const markBtn = document.getElementById("sync-mark-btn");
+      const copyBtn = document.getElementById("sync-copy-btn");
+      const resetBtn = document.getElementById("sync-reset-btn");
+
+      function markCurrentLine() {
+        if (syncCursor >= recorded.length) return;
+        const t = Number(song.currentTime.toFixed(2));
+        recorded[syncCursor].time = t;
+        if (syncCursor === 0) {
+          if (lyricText) lyricText.textContent = recorded[0].text;
+          if (songQuote) songQuote.classList.add("visible");
+        } else {
+          setLyricLine(recorded[syncCursor].text);
+        }
+        syncCursor++;
+        if (syncCursor < recorded.length) {
+          syncStatus.textContent = `Línea ${syncCursor} / ${recorded.length} (${t}s)`;
+          syncNext.textContent = `Siguiente: "${recorded[syncCursor].text}"`;
+        } else {
+          syncStatus.textContent = `¡Todas marcadas! (${recorded.length} / ${recorded.length})`;
+          syncNext.textContent = "Pulsa 'Copiar tiempos' para pegarlos en LYRICS.";
+        }
+      }
+
+      markBtn.addEventListener("click", markCurrentLine);
+      window.addEventListener("keydown", (e) => {
+        if (e.code === "Space" && hasStarted) {
+          e.preventDefault();
+          e.stopPropagation();
+          markCurrentLine();
+        }
+      }, true);
+
+      copyBtn.addEventListener("click", async () => {
+        const formatted = JSON.stringify(recorded, null, 2);
+        await navigator.clipboard.writeText(formatted);
+        copyBtn.textContent = "¡Copiado!";
+        setTimeout(() => {
+          copyBtn.textContent = "Copiar tiempos";
+        }, 1800);
+      });
+
+      resetBtn.addEventListener("click", () => {
+        syncCursor = 0;
+        song.currentTime = 0;
+        syncStatus.textContent = `Línea 0 / ${recorded.length}`;
+        syncNext.textContent = `Siguiente: "${recorded[0].text}"`;
+        if (songQuote) songQuote.classList.remove("visible");
+        if (lyricText) lyricText.textContent = "";
+      });
+    }
+  </script>
+</body>
+</html>
